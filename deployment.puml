@@ -1,5 +1,4 @@
 @startuml
-!pragma layout smetana
 skinparam defaultFontName Helvetica
 skinparam nodeBackgroundColor #F4F7FB
 skinparam nodeBorderColor #2F4B7C

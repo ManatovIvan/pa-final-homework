@@ -1,5 +1,4 @@
 @startuml
-!pragma layout smetana
 skinparam componentStyle rectangle
 skinparam defaultFontName Helvetica
 skinparam ComponentBackgroundColor #F4F7FB
