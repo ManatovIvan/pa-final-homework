@@ -211,7 +211,7 @@ S3, сервис видео, Kafka, транскодер, модерация, CD
 
 ## Задача 5. UML-диаграмма компонентов
 
-![Диаграмма компонентов](components.png)
+![Диаграмма компонентов](components.png?v=20261206-3)
 
 Исходник: [components.svg](components.svg).
 
@@ -221,7 +221,7 @@ ClickHouse для аналитики и расчёта выплат.
 
 ## Задача 6. UML-диаграмма развёртывания
 
-![Диаграмма развёртывания](deployment.png)
+![Диаграмма развёртывания](deployment.png?v=20261206-3)
 
 Исходник: [deployment.puml](deployment.puml), [SVG](deployment.svg).
 
