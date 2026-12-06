@@ -213,7 +213,7 @@ S3, сервис видео, Kafka, транскодер, модерация, CD
 
 ![Диаграмма компонентов](components.png)
 
-Исходник: [components.puml](components.puml).
+Исходник: [components.svg](components.svg).
 
 Основные решения: домены разделены по бизнес-возможностям, интеграция идёт через Kafka,
 медиа-данные лежат в объектном хранилище, метаданные в PostgreSQL, события просмотров в
@@ -223,7 +223,7 @@ ClickHouse для аналитики и расчёта выплат.
 
 ![Диаграмма развёртывания](deployment.png)
 
-Исходник: [deployment.puml](deployment.puml).
+Исходник: [deployment.puml](deployment.puml), [SVG](deployment.svg).
 
 ## Итог
 

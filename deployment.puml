@@ -1,13 +1,21 @@
 @startuml
-skinparam defaultFontName Helvetica
+!pragma layout elk
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
 skinparam nodeBackgroundColor #F4F7FB
 skinparam nodeBorderColor #2F4B7C
-skinparam databaseBackgroundColor #E9F2E7
+skinparam databaseBackgroundColor #EAF4E8
+skinparam databaseBorderColor #4B7A57
 skinparam artifactBackgroundColor #FFF4E0
+skinparam artifactBorderColor #8A6A3A
+skinparam queueBackgroundColor #F7E8F3
+skinparam queueBorderColor #8A5478
 skinparam ArrowColor #2F4B7C
-skinparam linetype ortho
+skinparam ArrowThickness 1.2
 skinparam wrapWidth 200
-scale 2
+skinparam nodesep 35
+skinparam ranksep 45
 
 title UML-диаграмма развёртывания видеохостинга
 
@@ -19,7 +27,7 @@ node "Устройства пользователей" {
 node "Edge-сеть" {
   node "GeoDNS" as DNS
   node "WAF + балансировщик" as LB
-  node "CDN PoP (РФ, партнёрская сеть)" as CDN {
+  node "CDN PoP\n(РФ, партнёрская сеть)" as CDN {
     artifact "Кеш HLS-сегментов" as CDNCACHE
   }
 }
@@ -72,6 +80,7 @@ APIGW --> UPLOAD
 APIGW --> SEARCH
 APIGW --> COMMENT
 APIGW --> STATS
+APIGW --> PAYOUT
 UPLOAD --> S3
 UPLOAD --> KAFKA
 KAFKA --> TRANSCODE
