@@ -87,8 +87,6 @@
 <line class="edge" x1="870" y1="730" x2="950" y2="730" stroke="#2F4B7C" stroke-width="1.25" stroke-linecap="square"/>
 <line class="edge" x1="950" y1="730" x2="950" y2="670" stroke="#2F4B7C" stroke-width="1.25" stroke-linecap="square"/>
 <polygon class="arrow" points="950.00,670.00 954.20,678.50 945.80,678.50" fill="#2F4B7C" stroke="none"/>
-<rect class="label-bg" x="894.07" y="708.40" width="51.87" height="15.2" rx="3" fill="#FFFFFFEE" stroke="none"/>
-<text class="edge-label" x="920.00" y="720.20" font-family="Arial, Helvetica, sans-serif" font-size="12.20" fill="#3A4A6B" text-anchor="middle" textLength="45.87" lengthAdjust="spacing">задание</text>
 <line class="edge" x1="1110" y1="610" x2="1130" y2="610" stroke="#2F4B7C" stroke-width="1.25" stroke-linecap="square"/>
 <line class="edge" x1="1130" y1="610" x2="1130" y2="470" stroke="#2F4B7C" stroke-width="1.25" stroke-linecap="square"/>
 <line class="edge" x1="1130" y1="470" x2="1150" y2="470" stroke="#2F4B7C" stroke-width="1.25" stroke-linecap="square"/>
@@ -122,8 +120,8 @@
 <line class="edge" x1="1395" y1="830" x2="1190" y2="830" stroke="#2F4B7C" stroke-width="1.25" stroke-linecap="square"/>
 <line class="edge" x1="1190" y1="830" x2="1190" y2="860" stroke="#2F4B7C" stroke-width="1.25" stroke-linecap="square"/>
 <polygon class="arrow" points="1190.00,860.00 1185.80,851.50 1194.20,851.50" fill="#2F4B7C" stroke="none"/>
-<rect class="label-bg" x="1331.31" y="752.40" width="57.38" height="15.2" rx="3" fill="#FFFFFFEE" stroke="none"/>
-<text class="edge-label" x="1360.00" y="764.20" font-family="Arial, Helvetica, sans-serif" font-size="12.20" fill="#3A4A6B" text-anchor="middle" textLength="51.38" lengthAdjust="spacing">origin pull</text>
+<rect class="label-bg" x="1321.31" y="752.40" width="57.38" height="15.2" rx="3" fill="#FFFFFFEE" stroke="none"/>
+<text class="edge-label" x="1350.00" y="764.20" font-family="Arial, Helvetica, sans-serif" font-size="12.20" fill="#3A4A6B" text-anchor="middle" textLength="51.38" lengthAdjust="spacing">origin pull</text>
 <rect class="node" x="60" y="118" width="320" height="52" rx="5" fill="#F4F7FB" stroke="#2F4B7C" stroke-width="1.2"/>
 <text class="node-text" x="220.00" y="141.52" font-family="Arial, Helvetica, sans-serif" font-size="14.50" font-weight="700" fill="#16233F" text-anchor="middle" textLength="123.27" lengthAdjust="spacing">Web-приложение</text>
 <text class="node-text" x="220.00" y="157.58" font-family="Arial, Helvetica, sans-serif" font-size="12.00" fill="#4B5A78" text-anchor="middle" textLength="94.60" lengthAdjust="spacing">зритель и студия</text>
