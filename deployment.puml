@@ -1,0 +1,92 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Helvetica
+skinparam nodeBackgroundColor #F4F7FB
+skinparam nodeBorderColor #2F4B7C
+skinparam databaseBackgroundColor #E9F2E7
+skinparam artifactBackgroundColor #FFF4E0
+skinparam ArrowColor #2F4B7C
+skinparam wrapWidth 200
+
+title UML-диаграмма развёртывания видеохостинга
+
+node "Устройства пользователей" {
+  artifact "Браузер\n(web-клиент)" as WEB
+  artifact "Мобильное приложение\n(iOS / Android)" as MOBILE
+}
+
+node "Edge-сеть" {
+  node "GeoDNS" as DNS
+  node "WAF + балансировщик" as LB
+  node "CDN PoP (РФ, партнёрская сеть)" as CDN {
+    artifact "Кеш HLS-сегментов" as CDNCACHE
+  }
+}
+
+node "Дата-центр (Kubernetes-кластер)" as DC {
+  node "Ingress-контроллер" as ING
+  node "Namespace: api" {
+    artifact "api-gateway" as APIGW
+    artifact "auth-service" as AUTH
+    artifact "video-service" as VIDEO
+    artifact "upload-service" as UPLOAD
+    artifact "search-service" as SEARCH
+    artifact "comment-service" as COMMENT
+    artifact "stats-collector" as STATS
+    artifact "payout-service" as PAYOUT
+  }
+  node "Namespace: workers" {
+    artifact "transcoding-worker\n(CPU/GPU пул)" as TRANSCODE
+    artifact "moderation-worker" as MODERATION
+  }
+  node "Namespace: messaging" {
+    queue "Kafka (3 брокера)" as KAFKA
+  }
+  node "Namespace: data" {
+    database "PostgreSQL\n(primary + replica)" as PG
+    database "ClickHouse\n(кластер)" as CH
+    database "Elasticsearch" as ES
+    database "Redis" as REDIS
+  }
+  node "Хранилище" {
+    artifact "Object Storage S3\n(видео, HLS, превью)" as S3
+  }
+}
+
+cloud "Внешние сервисы" as EXT {
+  node "Платёжный провайдер" as PAYMENT
+  node "Email / push-провайдер" as EMAIL
+}
+
+WEB --> DNS : HTTPS
+MOBILE --> DNS : HTTPS
+DNS --> LB
+LB --> CDN : медиа-трафик
+CDN --> S3 : origin pull
+LB --> ING : API-трафик
+ING --> APIGW
+APIGW --> AUTH
+APIGW --> VIDEO
+APIGW --> UPLOAD
+APIGW --> SEARCH
+APIGW --> COMMENT
+APIGW --> STATS
+UPLOAD --> S3
+UPLOAD --> KAFKA
+KAFKA --> TRANSCODE
+TRANSCODE --> S3
+TRANSCODE --> MODERATION
+MODERATION --> VIDEO
+STATS --> KAFKA
+KAFKA --> CH
+PAYOUT --> PAYMENT : выплаты авторам
+AUTH --> EMAIL : письма подтверждения
+
+AUTH ..> PG
+VIDEO ..> PG
+COMMENT ..> PG
+SEARCH ..> ES
+AUTH ..> REDIS
+PAYOUT ..> CH
+
+@enduml
