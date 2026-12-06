@@ -1,9 +1,9 @@
 @startuml
 skinparam componentStyle rectangle
 skinparam defaultFontName Helvetica
+skinparam linetype ortho
 skinparam ComponentBackgroundColor #F4F7FB
 skinparam ComponentBorderColor #2F4B7C
-skinparam InterfaceBackgroundColor #FFF4E0
 skinparam ArrowColor #2F4B7C
 skinparam DatabaseBackgroundColor #E9F2E7
 skinparam QueueBackgroundColor #F6E7F2
@@ -11,71 +11,49 @@ skinparam wrapWidth 200
 
 title UML-диаграмма компонентов видеохостинга
 
-package "Клиенты" {
-  [Web-приложение\n(зритель и студия)]
-  [Мобильное приложение]
-}
+[Web-приложение] as WEB
+[Мобильное приложение] as MOB
+[API Gateway] as GW
+[Auth / User Service] as AUTH
+[Video Service] as VIDEO
+[Upload / Ingest Service] as UPLOAD
+[Transcoding Workers] as TRANS
+[Moderation Service] as MODER
+[Search Service] as SEARCH
+[Comment Service] as COMMENT
+[Like / View Collector] as LIKES
+[Analytics / Payouts Service] as PAY
+[Notification Service] as NOTIF
+[CDN] as CDN
+database "PostgreSQL (метаданные)" as PG
+database "ClickHouse (события)" as CH
+database "Elasticsearch (поиск)" as ES
+database "Redis (кеш)" as RD
+queue "Kafka (события)" as KF
+[Object Storage S3 (видео)] as S3
 
-package "Edge" {
-  [API Gateway\n(аутентификация, rate limit)]
-  [CDN]
-}
-
-package "Домен: пользователи и доступ" {
-  [Auth / User Service]
-}
-
-package "Домен: видео" {
-  [Video Service\n(метаданные, права)]
-  [Upload / Ingest Service]
-  [Transcoding Workers]
-  [Moderation Service]
-}
-
-package "Домен: взаимодействие" {
-  [Search Service]
-  [Comment Service]
-  [Like / View Collector]
-}
-
-package "Домен: монетизация" {
-  [Analytics / Payouts Service]
-  [Notification Service]
-}
-
-package "Инфраструктура данных" {
-  database "PostgreSQL\n(метаданные)" as PG
-  database "ClickHouse\n(события просмотра)" as CH
-  database "Elasticsearch\n(поисковый индекс)" as ES
-  database "Redis\n(кеш, сессии)" as RD
-  queue "Kafka\n(события)" as KF
-  [Object Storage S3\n(видео и превью)] as S3
-}
-
-[Web-приложение\n(зритель и студия)] --> [API Gateway\n(аутентификация, rate limit)] : HTTPS / JSON
-[Мобильное приложение] --> [API Gateway\n(аутентификация, rate limit)] : HTTPS / JSON
-[API Gateway\n(аутентификация, rate limit)] --> [Auth / User Service] : REST
-[API Gateway\n(аутентификация, rate limit)] --> [Video Service\n(метаданные, права)] : REST
-[API Gateway\n(аутентификация, rate limit)] --> [Search Service] : REST
-[API Gateway\n(аутентификация, rate limit)] --> [Comment Service] : REST
-[API Gateway\n(аутентификация, rate limit)] --> [Like / View Collector] : REST
-
-[Upload / Ingest Service] --> [Object Storage S3\n(видео и превью)] : multipart
-[Upload / Ingest Service] --> KF : VideoUploaded
-KF --> [Transcoding Workers] : задание
-[Transcoding Workers] --> [Object Storage S3\n(видео и превью)] : HLS
-[Transcoding Workers] --> [Moderation Service] : на проверку
-[Moderation Service] --> [Video Service\n(метаданные, права)] : статус
-[Video Service\n(метаданные, права)] --> PG
-[Auth / User Service] --> PG
-[Auth / User Service] --> RD
-[Search Service] --> ES
-[Comment Service] --> PG
-[Like / View Collector] --> KF : просмотр / лайк
+WEB --> GW : HTTPS
+MOB --> GW : HTTPS
+GW --> AUTH
+GW --> VIDEO
+GW --> SEARCH
+GW --> COMMENT
+GW --> LIKES
+UPLOAD --> S3
+UPLOAD --> KF
+KF --> TRANS
+TRANS --> S3
+TRANS --> MODER
+MODER --> VIDEO
+LIKES --> KF
 KF --> CH
-CH --> [Analytics / Payouts Service]
-[Analytics / Payouts Service] --> [Notification Service] : выплаты
-[Video Service\n(метаданные, права)] --> [Notification Service] : события
-[CDN] --> [Object Storage S3\n(видео и превью)] : origin
-
+CH --> PAY
+PAY --> NOTIF
+VIDEO --> NOTIF
+CDN --> S3 : origin
+AUTH --> PG
+AUTH --> RD
+VIDEO --> PG
+COMMENT --> PG
+SEARCH --> ES
 @enduml
