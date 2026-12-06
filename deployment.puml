@@ -7,6 +7,7 @@ skinparam artifactBackgroundColor #FFF4E0
 skinparam ArrowColor #2F4B7C
 skinparam linetype ortho
 skinparam wrapWidth 200
+scale 2
 
 title UML-диаграмма развёртывания видеохостинга
 
