@@ -5,6 +5,7 @@ skinparam nodeBorderColor #2F4B7C
 skinparam databaseBackgroundColor #E9F2E7
 skinparam artifactBackgroundColor #FFF4E0
 skinparam ArrowColor #2F4B7C
+skinparam linetype ortho
 skinparam wrapWidth 200
 
 title UML-диаграмма развёртывания видеохостинга
